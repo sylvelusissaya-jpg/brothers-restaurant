@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brothers Restaurant 🍔</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<div class="top"><h1>🍔 BROTHERS RESTAURANT</h1><p>Manunuzi • Chakula • Haraka Mbeya</p></div>
+<div class="card">
+
+<div id="loginForm">
+<h2 style="text-align:center">👋 Karibu Tena!</h2>
+<input id="loginEmail" placeholder="📧 Email" value="test@gmail.com">
+<input id="loginPassword" type="password" placeholder="🔒 Password" value="1234">
+<p id="loginMsg" style="text-align:center;color:green"></p>
+<button class="btn-blue" onclick="login()">🔓 LOG IN</button>
+<p style="text-align:center;color:#667eea;cursor:pointer" onclick="showRegister()">✨ Huna akaunti? Register</p>
+<div class="info">👑 Admin: admin@brothers.com / admin123<br>👤 Mteja: test@gmail.com / 1234<br>🍳 Resto: resto@brothers.com / 1234</div>
+</div>
+
+<div id="registerForm" style="display:none">
+<h2 style="text-align:center">🎉 Jiunge Nasi</h2>
+<input id="regName" placeholder="👤 Jina Kamili"><input id="regEmail" placeholder="📧 Email"><input id="regPassword" type="password" placeholder="🔒 Password"><input id="regPhone" placeholder="📱 Simu 07XX">
+<p id="regMsg"></p><button class="btn-green" onclick="register()">✅ REGISTER</button>
+<p style="text-align:center;color:#667eea;cursor:pointer" onclick="showLogin()">Login</p>
+</div>
+
+<div id="dashboard" style="display:none">
+<div style="text-align:center">
+<span class="tab active" id="tabDash" onclick="showTab('dash')">📊 Dashboard</span>
+<span class="tab" id="tabOrder" onclick="showTab('order')">🛒 Weka Oda</span>
+<span class="tab" id="tabMy" onclick="showTab('my')">📦 Oda Zangu</span>
+<span class="tab" id="tabProfile" onclick="showTab('profile')">👤 Wasifu</span>
+</div>
+<h2 id="welcomeText"></h2>
+<div id="dashView">
+<div class="stats"><div class="stat s-blue">📦<br><b id="stTotal">0</b><br>Oda Zangu</div><div class="stat s-green">💰<br><b id="stMoney">0</b><br>Jumla Tsh</div><div class="stat s-orange">⏳<br><b id="stPending">0</b><br>Zinasubiri</div><div class="stat s-purple">✅<br><b id="stDone">0</b><br>Zimemalizika</div></div>
+<div class="offer">🔥 OFA YA LEO: Agiza 2 upate punguzo 10% • Delivery Bure Mbeya Mjini!</div>
+<h3>🍔 Bidhaa Maarufu</h3><div id="popularList"></div>
+</div>
+<div id="orderView" style="display:none">
+<h3>🛒 Weka Oda Mpya</h3>
+<input id="searchInput" placeholder="🔍 Tafuta chakula..." oninput="showMenu()">
+<div id="menuList"></div>
+<h3>📝 Maelezo ya Oda</h3>
+<input id="bookName" placeholder="👤 Jina lako"><input id="bookPhone" placeholder="📱 Simu 07XX"><input id="bookLocation" placeholder="📍 Mahali - Mbeya, Sokoine"><input id="bookDate" type="date">
+<select id="bookTime"><option>🌅 Asubuhi 08:00</option><option>☀️ Mchana 12:00</option><option>🌇 Jioni 16:00</option><option>🌙 Usiku 20:00</option></select>
+<h3>💳 Malipo</h3>
+<div id="payMpes" class="pay selected" onclick="selectPay('M-Pesa')">📱 M-Pesa</div>
+<div id="payTigo" class="pay" onclick="selectPay('Tigo Pesa')">📱 Tigo Pesa</div>
+<div id="payCash" class="pay" onclick="selectPay('Cash')">💵 Cash Mkono</div>
+<div class="price-box" id="totalPrice">Chagua chakula kwanza</div>
+<button class="btn-green" onclick="confirmBooking()">✅ THIBITISHA ODA - Nitapata Notification</button>
+</div>
+<div id="myView" style="display:none"><h3>📦 Oda Zangu</h3><div id="ordersList"></div></div>
+<div id="profileView" style="display:none"><h3>👤 Wasifu</h3><p id="profileInfo"></p><button class="btn-red" onclick="logout()">🚪 LOGOUT</button></div>
+</div>
+
+<div id="adminView" style="display:none">
+<h2>👑 Order Management - Admin / Restaurant</h2>
+<div style="text-align:center">
+<span class="tab active" id="tabAll" onclick="showAdminTab('all')">📦 Oda Zote</span>
+<span class="tab" id="tabResto" onclick="showAdminTab('resto')">🍳 Restaurant Orders</span>
+<span class="tab" id="tabReport" onclick="showAdminTab('report')">📊 Reports</span>
+</div>
+<div id="reportView" style="display:none">
+<h3>📊 Reports</h3>
+<div class="stats"><div class="stat s-blue">📦<br><b id="rTotal">0</b><br>Jumla Oda</div><div class="stat s-green">💰<br><b id="rMoney">0</b><br>Jumla Pesa</div><div class="stat s-orange">⏳<br><b id="rPending">0</b><br>Zinasubiri</div><div class="stat s-purple">✅<br><b id="rDone">0</b><br>Zimemalizika</div></div>
+<p><b>🏆 Maarufu:</b> <span id="rTop"></span></p>
+<p><b>💳 Malipo:</b> M-Pesa: <span id="rMpesa">0</span> | Tigo: <span id="rTigo">0</span> | Cash: <span id="rCash">0</span></p>
+<button class="btn-blue" onclick="printReport()">🖨️ Print Report</button>
+</div>
+<div id="adminOrders"></div>
+<button class="btn-red" onclick="logout()">🚪 LOGOUT</button>
+</div>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
